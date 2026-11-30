@@ -1,27 +1,39 @@
 import type { Project } from "./types";
 
-// Seed from BOARD (Vince: Stardew Earth = FieldTwin) and CONTRACT Q7. Owner: proj-stardew.
-// Only four facts are known: NASA Space Apps, a 3D farm twin, an Earth hero with
-// waypoints that zooms into a farm, and a pixel-sprout logo.
+// Seed from github.com/maisinxyz/Stardew-Earth (README), Vince (NASA Space Apps finalist, top 5) and his
+// Claude Code history on the project (his role: PRD and team prompt plan, NASA data research, the Earth hero
+// and farm-screen UI, submission, README, deploy to stardew.earth).
+// The hero clip is the site's landing globe, recorded frame by frame from the running app: one full
+// turn (the site spins at 2°/s) played 6× faster, so the 30 s clip loops seamlessly. Owner: proj-stardew.
+const DIR = "/projects/stardew-earth";
+
 export const project: Project = {
   slug: "stardew-earth",
   title: "STARDEW EARTH",
-  subtitle: "FieldTwin · NASA Space Apps",
+  subtitle: "Field Shift: Adapting Farms with NASA Data · Vancouver",
   category: "software",
   status: "COMPLETED",
-  year: "TODO(vince)",
-  summary: "FieldTwin: a 3D farm twin from NASA Space Apps, from Earth view down to a farm.",
+  year: "2026",
+  dateRange: "NOV 2026",
+  summary: "Farm digital twin that replays NASA weather to compare ten years of crop rotations.",
   description: [
-    "FieldTwin is a 3D twin of a farm, built for the NASA Space Apps Challenge. It opens on Earth with waypoints and zooms into a farm.",
+    "Stardew Earth turns a real farm into a digital twin you can explore in 3D and 2D, replays real NASA weather over it, and compares three crop rotations: the farm's current one and two alternatives, each with the evidence, risks and gaps behind it. Built for the NASA Space Apps Challenge 2026 in Vancouver, for the \"Field Shift: Adapting Farms with NASA Data\" challenge.",
+    "It opens on a 3D globe. Pick a farm (UBC Farm or KPU Langley) and the view dives into it. A Future timeline runs 2026 to 2035, with soil, rain, heat and erosion changing on each field, and a what-if panel shifts rain and temperature. Forecasts are built from 34 years of NASA POWER daily weather, NASA NEX-GDDP-CMIP6 climate trends, MODIS vegetation and SoilGrids soil data.",
+    "Vince led the planning and the front end. He wrote the PRD, split the build into tracks with a shared prompt plan the team worked from, and researched which NASA datasets the challenge offered and how to use them. He built the landing experience: he moved the hero off a laggy Cesium globe onto a custom three.js Earth with a starfield, added 3D farm pins that stay fixed to the globe, scroll zoom and the dive into a farm. He also reworked the farm screen so the 3D view stays clear, with panels moved into side tabs that pop out, then wrote the submission and README and deployed the site (Vercel front end, Render API).",
+    "The front end is Next.js with react-three-fiber, three.js and Cesium for the globe and the 3D farm, and MapLibre for the 2D field map. A Python FastAPI service computes the forecasts.",
   ],
-  tags: ["NASA Space Apps", "3D"],
-  media: { kind: "placeholder", alt: "Stardew Earth globe (image coming soon)" },
-  detail: false,
-  // Hidden from /projects until Vince confirms the details below.
-  unlisted: true,
-  links: [],
-  todo: [
-    "TODO(vince): confirm the name \"STARDEW EARTH\" with subtitle \"FieldTwin\" (CONTRACT Q7).",
-    "TODO(vince): year, status, team, your role, tech stack and any repo or demo link.",
+  tags: ["TypeScript", "Next.js", "three.js", "Cesium", "Python", "FastAPI", "NASA POWER"],
+  media: {
+    kind: "video",
+    src: `${DIR}/earth-spin.mp4`,
+    poster: `${DIR}/earth-spin-poster.jpg`,
+    alt: "The Stardew Earth globe spinning against a starfield, as on the site's landing screen",
+    orientation: "landscape",
+  },
+  detail: true,
+  links: [
+    { kind: "live", label: "Live site", href: "https://stardew.earth" },
+    { kind: "github", label: "GitHub", href: "https://github.com/maisinxyz/Stardew-Earth" },
   ],
+  award: { event: "NASA Space Apps Challenge", result: "Finalist", placement: "Top 5" },
 };

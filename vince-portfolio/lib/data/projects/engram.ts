@@ -17,4 +17,5 @@ export const project: Project = {
   media: { kind: "video", src: "/Engramvideodemo.mp4", alt: "Engram demo video" },
   detail: true,
   links: [{ kind: "live", label: "Live site", href: "https://engram-pi-ruddy.vercel.app" }],
+  award: { event: "Altra x TechTO Hack", result: "Finalist", placement: "Top 4" },
 };

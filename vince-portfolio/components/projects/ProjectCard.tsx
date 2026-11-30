@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { projectHref, type Project } from "@/lib/data/projects";
+import { awardHeading, projectHref, type Project } from "@/lib/data/projects";
 import { ProjectMediaView } from "./ProjectMediaView";
 
 /* ═══════════════════════════════════════════════════
@@ -23,6 +23,7 @@ function cardTarget(p: Project): { href: string; external: boolean; label: strin
 
 export function ProjectCard({ project }: { project: Project }) {
   const target = cardTarget(project);
+  const heading = awardHeading(project);
   const frame = (
     <div
       className={cn(
@@ -50,7 +51,18 @@ export function ProjectCard({ project }: { project: Project }) {
       )}
 
       <div className="space-y-2.5">
-        <h3 className="font-[family-name:var(--font-syne-family)] text-base font-bold tracking-tight text-chalk">{project.title}</h3>
+        {/* Hackathon projects lead with the result; the project name sits beneath in smaller type */}
+        <h3 className="font-[family-name:var(--font-syne-family)] text-base font-bold uppercase tracking-tight text-chalk">{heading ?? project.title}</h3>
+        {heading && (
+          <p className="flex flex-wrap items-center gap-2">
+            <span className="font-[family-name:var(--font-syne-family)] text-xs font-bold tracking-[0.12em] text-silver">{project.title}</span>
+            {project.award?.placement && (
+              <span className={`${MONO} rounded-full border border-steel/30 px-2 py-0.5 text-[8px] uppercase tracking-[0.18em] text-silver`}>
+                {project.award.placement}
+              </span>
+            )}
+          </p>
+        )}
 
         <p className={`${MONO} text-[10px] leading-[1.8] text-subtle`}>{project.summary}</p>
 

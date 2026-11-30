@@ -32,6 +32,16 @@ export interface ProjectMedia {
   orientation?: "portrait" | "landscape";
 }
 
+/** A hackathon result. Cards and detail headers lead with it, with the project name beneath. */
+export interface ProjectAward {
+  /** e.g. "NASA Space Apps Challenge" */
+  event: string;
+  /** e.g. "Finalist", "Winner" */
+  result: string;
+  /** e.g. "Top 5" */
+  placement?: string;
+}
+
 export interface Project {
   slug: ProjectSlug;
   title: string;
@@ -56,6 +66,8 @@ export interface Project {
   /** true ⇔ app/projects/<slug>/page.tsx exists (data.test.ts asserts). */
   detail: boolean;
   links: ProjectLink[];
+  /** Hackathon result; when set it replaces the title as the heading. */
+  award?: ProjectAward;
   relatedExperience?: ExperienceId[];
   /** Shown as a "Reconstruction — unverified" note by ProjectShell. */
   unverified?: string[];

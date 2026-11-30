@@ -8,6 +8,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/ui/footer";
 import CustomCursor from "@/components/CustomCursor";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import { awardHeading, getProject } from "@/lib/data/projects";
+
+const ENGRAM = getProject("engram");
+const AWARD_HEADING = awardHeading(ENGRAM);
 
 const ARCHITECTURE_NODES = [
   { label: "Data Sources", desc: "Slack, Notion, Drive, Email", icon: Database, x: 10, y: 25 },
@@ -51,9 +55,13 @@ export default function EngramPageClient() {
                 ))}
               </div>
 
-              <h1 className="font-[family-name:var(--font-syne-family)] font-extrabold text-chalk text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-5">
-                ENGRAM
+              {/* Leads with the hackathon result; the project name sits beneath in smaller type */}
+              <h1 className="font-[family-name:var(--font-syne-family)] font-extrabold uppercase text-chalk text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-3">
+                {AWARD_HEADING ?? ENGRAM.title}
               </h1>
+              {AWARD_HEADING && (
+                <p className="font-[family-name:var(--font-syne-family)] font-bold text-silver text-xl sm:text-2xl tracking-tight mb-5">{ENGRAM.title}</p>
+              )}
               <p className="font-[family-name:var(--font-ibm-plex-mono-family)] text-subtle text-base max-w-lg">
                 B2B AI SaaS — LLM-powered enterprise memory.
               </p>
@@ -63,6 +71,13 @@ export default function EngramPageClient() {
                   <div className="w-1.5 h-1.5 rounded-full bg-green-500/70 animate-pulse" />
                   <span className="font-[family-name:var(--font-space-mono-family)] text-[9px] text-green-400/70 tracking-widest">ACTIVE</span>
                 </div>
+                {ENGRAM.award?.placement && (
+                  <div className="rounded-full border border-steel/30 px-4 py-1.5">
+                    <span className="font-[family-name:var(--font-space-mono-family)] text-[9px] uppercase tracking-widest text-silver">
+                      {ENGRAM.award.placement} · {ENGRAM.award.event}
+                    </span>
+                  </div>
+                )}
                 <a
                   href="https://engram-pi-ruddy.vercel.app"
                   target="_blank"

@@ -51,6 +51,11 @@ export function getProject(slug: ProjectSlug): Project {
   return p;
 }
 
+/** "NASA Space Apps Challenge Finalist" for an award project, else null. */
+export function awardHeading(p: Project): string | null {
+  return p.award ? `${p.award.event} ${p.award.result}` : null;
+}
+
 /** Detail route for a project, or null while it has no detail page. */
 export function projectHref(slug: ProjectSlug): string | null {
   return getProject(slug).detail ? `/projects/${slug}` : null;

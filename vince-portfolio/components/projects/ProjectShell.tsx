@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, Code, ExternalLink } from "lucide-react";
 import PageShell from "@/components/layout/PageShell";
 import { Button } from "@/components/primitives/Button";
-import { DETAIL_SLUGS, getProject, projectHref, type ProjectLink, type ProjectSlug } from "@/lib/data/projects";
+import { DETAIL_SLUGS, awardHeading, getProject, projectHref, type ProjectLink, type ProjectSlug } from "@/lib/data/projects";
 
 /* ═══════════════════════════════════════════════════
    PROJECT SHELL (CONTRACT 5)
@@ -37,11 +37,13 @@ function LinkIcon({ kind }: { kind: ProjectLink["kind"] }) {
 export function ProjectShell({ slug, screen, screenLabel, screenAspect = "16 / 10", children }: ProjectShellProps) {
   const p = getProject(slug);
   const title = isKnown(p.title) ? p.title : "Project";
+  const heading = awardHeading(p);
   const when = isKnown(p.dateRange) ? p.dateRange : isKnown(p.year) ? p.year : null;
   const facts: { label: string; value: string | null }[] = [
     { label: "Status", value: p.status },
     { label: "When", value: when },
     { label: "Course", value: isKnown(p.course) ? p.course : null },
+    ...(p.award?.placement ? [{ label: "Placement", value: p.award.placement }] : []),
   ];
   const tags = known(p.tags);
   const links = p.links.filter((l) => isKnown(l.href) && isKnown(l.label));
@@ -71,9 +73,13 @@ export function ProjectShell({ slug, screen, screenLabel, screenAspect = "16 / 1
         )}
 
         {/* Scales down on narrow screens so a long word ("AUTONOMOUS") never overflows the column */}
-        <h1 className="font-[family-name:var(--font-syne-family)] text-[clamp(1.25rem,calc(8vw-4px),2.25rem)] font-extrabold tracking-tight text-chalk sm:text-[clamp(2.25rem,calc(8vw-8px),3rem)] lg:text-6xl">
-          {title}
+        {/* Hackathon projects lead with the result; the project name sits beneath in smaller type */}
+        <h1 className="font-[family-name:var(--font-syne-family)] text-[clamp(1.25rem,calc(8vw-4px),2.25rem)] font-extrabold uppercase tracking-tight text-chalk sm:text-[clamp(2.25rem,calc(8vw-8px),3rem)] lg:text-6xl">
+          {heading ?? title}
         </h1>
+        {heading && (
+          <p className="mt-3 font-[family-name:var(--font-syne-family)] text-xl font-bold tracking-tight text-silver sm:text-2xl">{title}</p>
+        )}
         {isKnown(p.subtitle) && <p className={`${MONO} mt-3 text-base text-silver`}>{p.subtitle}</p>}
 
         <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">

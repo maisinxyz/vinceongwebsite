@@ -26,6 +26,7 @@ export const project: Project = {
   media: {
     kind: "video",
     src: `${DIR}/earth-spin.mp4`,
+    mobileSrc: `${DIR}/earth-spin-mobile.mp4`,
     poster: `${DIR}/earth-spin-poster.jpg`,
     alt: "The Stardew Earth globe spinning against a starfield, as on the site's landing screen",
     orientation: "landscape",

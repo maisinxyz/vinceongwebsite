@@ -46,7 +46,7 @@ describe("projects", () => {
   it("points every local media file at something in public/", () => {
     for (const p of PROJECTS)
       for (const m of [p.media, ...(p.gallery ?? [])])
-        for (const src of [m.src, m.poster])
+        for (const src of [m.src, m.mobileSrc, m.poster])
           if (src?.startsWith("/")) expect(existsSync(join(ROOT, "public", src)), `${p.slug}: ${src}`).toBe(true);
   });
 

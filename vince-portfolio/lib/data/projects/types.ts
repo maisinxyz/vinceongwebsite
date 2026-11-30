@@ -24,6 +24,8 @@ export interface ProjectLink {
 export interface ProjectMedia {
   kind: "video" | "image" | "component" | "placeholder";
   src?: string;
+  /** Video only: a smaller encode served to screens under 768px wide. */
+  mobileSrc?: string;
   poster?: string;
   alt: string;
   /** Shown under the item in a ProjectGallery. */

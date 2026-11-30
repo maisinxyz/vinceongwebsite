@@ -27,7 +27,8 @@ export function ProjectMediaView({
   if (media.kind === "video" && media.src) {
     return (
       <video
-        src={media.src}
+        // With a mobile encode, <source media> lets phones fetch the smaller file
+        src={media.mobileSrc ? undefined : media.src}
         poster={media.poster}
         aria-label={media.alt}
         className={cn(fill, className)}
@@ -37,7 +38,14 @@ export function ProjectMediaView({
         loop
         playsInline
         preload="metadata"
-      />
+      >
+        {media.mobileSrc && (
+          <>
+            <source src={media.mobileSrc} type="video/mp4" media="(max-width: 767px)" />
+            <source src={media.src} type="video/mp4" />
+          </>
+        )}
+      </video>
     );
   }
 

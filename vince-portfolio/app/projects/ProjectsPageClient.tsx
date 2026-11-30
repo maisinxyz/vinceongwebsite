@@ -73,7 +73,7 @@ export default function ProjectsPageClient() {
             transition={{ duration: 0.6, ease: [0.25, 0, 0, 1] }}
             className="mb-[160px] lg:mb-[220px]"
           >
-            <h1 className="font-[family-name:var(--font-syne-family)] font-extrabold text-chalk text-4xl sm:text-5xl lg:text-6xl tracking-tight">
+            <h1 className="font-[family-name:var(--font-syne-family)] font-extrabold text-chalk text-[clamp(1.75rem,9vw,2.25rem)] sm:text-5xl lg:text-6xl tracking-tight">
               PROJECTS
             </h1>
             <div className="h-px bg-silver/15 w-16 mt-6" />

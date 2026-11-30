@@ -39,8 +39,8 @@ export function ProjectCategoryPage({ category }: { category: ProjectCategory })
               ALL PROJECTS
             </Button>
 
-            <div className="flex items-end gap-4">
-              <h1 className="font-[family-name:var(--font-syne-family)] font-extrabold text-chalk text-4xl sm:text-5xl lg:text-6xl tracking-tight">
+            <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
+              <h1 className="font-[family-name:var(--font-syne-family)] font-extrabold text-chalk text-[clamp(1.75rem,9vw,2.25rem)] sm:text-5xl lg:text-6xl tracking-tight">
                 {category.toUpperCase()}
               </h1>
               <span className="font-[family-name:var(--font-space-mono-family)] text-xs text-subtle tracking-widest mb-1.5 lg:mb-2.5">
